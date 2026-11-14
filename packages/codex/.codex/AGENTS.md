@@ -40,3 +40,17 @@ Keep existing Flutter/FVM command authorizations. Use fvm flutter/fvm dart direc
 in FVM projects with workdir set appropriately. Use the required tool escalation
 for sandbox failures; never wrap commands to bypass permissions. Preserve each
 project's external-effect, credential, budget and deployment gates.
+
+Flutter command execution: use direct `fvm flutter ...` / `fvm dart ...`
+with the tool workdir set to the project. Do not add shell output redirection,
+command substitution, environment assignments, or explicit shell wrappers to
+routine Flutter checks; retrieve output through exec_command/write_stdin.
+These forms prevent the existing global prefix rules from matching. If a
+sandbox retry is required, retain the direct command and existing authorized
+prefix; do not ask for a new per-test permission. Pass this execution contract
+to delegated agents. Shared SDK caches are configured globally; new Codex
+sessions are needed to adopt filesystem permission changes.
+
+Flutter tests need a localhost server socket. When the active sandbox blocks
+that socket, retry the direct test command with tool escalation under the
+existing global allow rule; do not add shell wrappers or per-test grants.
