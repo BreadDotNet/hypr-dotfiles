@@ -12,3 +12,11 @@
 # OS/editor noise
 .DS_Store
 nvim.log
+
+# Private tmux configuration and local shell helpers
+/packages/tmux/*
+!/packages/tmux/.stow-local-ignore
+!/packages/tmux/README.md
+!/packages/tmux/examples/
+/packages/shell/.local/bin/tmux-*
+/packages/shell/.config/dotfiles/shell/local.zsh

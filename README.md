@@ -346,55 +346,9 @@ git bundle verify .migration-backups/neovim/kickstart.nvim-6cd07b54e2b0aeaffd39c
 git clone .migration-backups/neovim/kickstart.nvim-6cd07b54e2b0aeaffd39c7d604f08a9592453aa5.bundle /tmp/kickstart-nvim-recovery
 ```
 
-## tmux и TPM
+## Примеры tmux
 
-`tdev --wikkeo` создаёт сессии `intake`, `seller`, `client` с окнами
-`editor`, `shell`, `ai` в каждой и подключается к `intake`. Все окна открывают
-обычную оболочку в соответствующем каталоге: `~/projects/wikkeo/wikkeo-catalog-intake`,
-`~/projects/wikkeo/wikkeo-seller-app`, `~/projects/wikkeo/wikkeo_flutter`.
-Другой корень можно задать через `WIKKEO_PROJECTS_ROOT`. Повторный запуск сохраняет
-существующие сессии и процессы; из tmux переключает текущий клиент без вложенного
-запуска. Без флага `tdev` продолжает вызывать `~/zsh-scripts/tmux.sh`.
-Скрипт также доступен напрямую как `tmux-wikkeo` после установки пакета `shell`.
-
-`prefix+s` показывает сессии по индексу создания: при первом запуске Wikkeo
-порядок будет `intake`, `seller`, `client`. Уже существующие или пересозданные
-сессии сохраняют фактический порядок индексов. Новая привязка применяется при
-следующей загрузке tmux-конфига.
-
-После добавления скрипта выполните `./bin/dotfiles install --package shell`
-и откройте новую оболочку. Изолированная проверка запуска:
-`sh scripts/tests/tmux-wikkeo.sh`.
-
-Сторонние исходники tmux-плагинов больше не должны быть частью основного Git.
-Основной конфиг условно загружает тему, local fragment и TPM, поэтому tmux
-работает и без них.
-
-TPM устанавливается только отдельным ручным сетевым действием:
-
-```sh
-git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
-```
-
-После этого запустите tmux и нажмите `prefix` + `I`, если хотите загрузить
-объявленные плагины. Перед этим проверьте их список в `.tmux.conf`. Старые
-checkout и bundles сохранены локально в `.migration-backups/tmux-plugins/`.
-
-## Известные ограничения
-
-- macOS пока не проверена на реальном Mac.
-- Обычная установка не меняет system settings, login shell, Homebrew или AUR.
-  Однако явная команда `theme apply/toggle` по выбранному workflow меняет
-  системный light/dark appearance; `--no-reload` отключает этот эффект.
-- `~/.face`, hardware-specific `monitors.lua`, команда
-  `notion-calendar-electron`, Wofi theme fragment и polkit agent должны быть
-  проверены владельцем машины; CLI не создаёт их из предположений.
-- Firefox extension реагирует на системный appearance после загрузки extension;
-  первое подключение или обновление её файлов может требовать ручной reload.
-- Neovim plugins и tmux plugins не загружаются во время безопасных проверок.
-- Локальный `monitors.lua` на машине миграции сохранён обычным файлом и
-  подключён через неотслеживаемый `conf.d/90-host.lua`; на других машинах этот
-  fragment нужно создать самостоятельно.
+[Настройка и ручной запуск tmux](packages/tmux/README.md). Рабочие конфиги и плагины хранятся локально и исключены из Git.
 
 ## Проверки
 

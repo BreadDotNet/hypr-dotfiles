@@ -1,0 +1,11 @@
+# Copy to packages/tmux/.tmux.conf before installing the optional package.
+set -g default-terminal "tmux-256color"
+set -g mouse on
+set -g history-limit 10000
+bind r source-file ~/.tmux.conf
+# Optional shared colors; safe without a generated theme.
+if-shell '[ -r "$HOME/.config/dotfiles/theme/tmux.conf" ]' 'source-file "$HOME/.config/dotfiles/theme/tmux.conf"'
+if-shell '[ -r "$HOME/.tmux.local.conf" ]' 'source-file "$HOME/.tmux.local.conf"'
+# Optional TPM: install it manually, then uncomment these lines.
+# set -g @plugin 'tmux-plugins/tpm'
+# if-shell '[ -x "$HOME/.tmux/plugins/tpm/tpm" ]' 'run "$HOME/.tmux/plugins/tpm/tpm"'

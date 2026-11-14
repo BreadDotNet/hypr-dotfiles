@@ -1,13 +1,11 @@
 # Common aliases and user-space tool locations.
 alias lg='lazygit'
-function tdev() {
-  if [[ "${1-}" == --wikkeo ]]; then
-    shift
-    "$HOME/.local/bin/tmux-wikkeo" "$@"
-  else
-    "$HOME/zsh-scripts/tmux.sh" "$@"
-  fi
-}
+# Local overlay fallback for a checkout already linked into HOME.
+dotfiles_local_shell="${${(%):-%N}:A:h}/local.zsh"
+if [[ ! -r "$HOME/.config/dotfiles/shell/local.zsh" && -r "$dotfiles_local_shell" ]]; then
+  source "$dotfiles_local_shell"
+fi
+unset dotfiles_local_shell
 
 function dotfiles_theme_refresh() {
   local runtime="$HOME/.config/dotfiles/theme"

@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+if [ "$#" -ne 2 ]; then
+    printf '%s\n' 'usage: session.sh SESSION DIRECTORY' >&2
+    exit 2
+fi
+session=$1
+directory=$2
+[ -d "$directory" ] || { printf '%s\n' 'Project directory does not exist' >&2; exit 1; }
+command -v tmux >/dev/null 2>&1 || { printf '%s\n' 'tmux is not installed' >&2; exit 127; }
+case "$session" in
+    ''|*[!a-zA-Z0-9_-]*) printf '%s\n' 'Use letters, numbers, underscores or hyphens for the session name' >&2; exit 2 ;;
+esac
+if ! tmux has-session -t "=$session" 2>/dev/null; then
+    tmux new-session -d -s "$session" -n editor -c "$directory"
+    tmux new-window -d -t "$session:" -n shell -c "$directory"
+    tmux select-window -t "=$session:editor"
+fi
+if [ -n "${TMUX-}" ]; then
+    exec tmux switch-client -t "=$session"
+fi
+exec tmux attach-session -t "=$session"

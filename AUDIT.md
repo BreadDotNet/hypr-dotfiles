@@ -296,33 +296,6 @@ dependencies.
 | `shellcheck` и `shfmt` | пропущены: инструменты отсутствуют |
 | Реальная macOS | не выполнялась; требуется macOS-хост |
 
-### Проверка `tdev --wikkeo`, 2 октября 2026
-
-- Добавлен POSIX launcher в Stow-пакет `shell`; обычный `tdev` сохраняет прежний
-  внешний скрипт. Сессии `intake`, `seller`, `client` открывают оболочки в
-  каталогах проектов, окна называются `editor`, `shell`, `ai`.
-- `sh scripts/tests/tmux-wikkeo.sh` проходит на Linux/tmux 3.7c в отдельном
-  server/socket с временными HOME/XDG: порядок создания, индексы/имена окон,
-  каталоги с пробелами, отключение переименования, повторный вызов с сохранением
-  pane PID и пользовательских окон, legacy dispatch, ошибки аргументов,
-  отсутствующего каталога и tmux. Attach/switch перехватываются fixture;
-  интерактивное подключение к пользовательскому терминалу не выполнялось.
-- `doctor`, install/theme-toggle dry-run, `sh -n`, `zsh -n`, `git diff --check`,
-  `scripts/tests/smoke.sh` и `scripts/tests/theme-reload.sh` проходят.
-  Smoke включает install дважды/restow/uninstall, offline Neovim, детерминизм
-  темы, rollback, отсутствие archive/broken links и симуляцию Darwin/unknown
-  Linux. Повтор вне песочницы подтвердил tmux runtime validation.
-- Отдельный временный HOME проверяет конфликт обычного файла нового launcher:
-  без opt-in он сохранён; `--backup-conflicts` сохраняет его содержимое в backup;
-  uninstall удаляет управляемую ссылку и сохраняет backup.
-- Doctor подтверждает отсутствие дублирующихся selected targets. Проверены
-  отсутствие nested Git/gitlinks и broken links в доступном дереве (ignored
-  migration backups исключены); новые скрипты проверены на вероятные секреты.
-- `shellcheck`/`shfmt` отсутствуют, не устанавливались. Реальная macOS и
-  интерактивное меню сессий не проверялись; проверена конфигурация сортировки по
-  индексу. Ранее созданные/пересозданные сессии могут иметь другой порядок.
-- Ранее существовавшие пользовательские изменения сохранены. Live install,
-  desktop reload, изменения remotes/history и установка пакетов не выполнялись.
 
 ### Codex workflow, 3 ноября 2026
 
@@ -367,3 +340,11 @@ dependencies.
   не запускались: не выдаём metadata/проверку файлов за поведенческий тест.
   Первые три реальные задачи ещё предстоят; критерии наблюдений есть в руководстве.
 - Коммиты, remotes, история Git, публикация и push не менялись.
+
+### Публичные примеры tmux, 14 ноября 2026
+
+- tmux исключён из common manifest; публичный пакет содержит инструкцию и нейтральные примеры. Рабочий конфиг, launcher, локальный shell fragment и plugins исключены из Git; существующие рабочие файлы и ссылки сохранены.
+- `sh scripts/tests/tmux-examples.sh` проходит: public-only fixture, отсутствие автоматически установленного конфига, ручная установка, повторная установка/restow/uninstall, конфликт и recoverable backup, загрузка без TPM, пути с пробелами, повторный запуск без потери pane PID, attach/switch. Для runtime socket потребовался запуск вне песочницы; используется отдельный временный socket, рабочие сессии не затрагивались.
+- `sh scripts/tests/smoke.sh`, `sh scripts/tests/theme-reload.sh` и `sh scripts/tests/codex-workflow.sh` проходят. Smoke включает doctor/dry-run, offline Neovim, детерминизм темы, rollback и симуляцию Darwin/unknown Linux.
+- `sh -n`, `zsh -n`, `git diff --check` проходят. Проверка Git подтверждает отсутствие личных проектных упоминаний в текущих публичных файлах и игнорирование рабочих tmux-файлов.
+- `shellcheck` и `shfmt` отсутствуют; не устанавливались. Реальная macOS не проверялась. Плагины не скачивались, live reload, коммиты и переписывание истории не выполнялись.

@@ -2,7 +2,6 @@
 shell
 starship
 nvim
-tmux
 kitty
 yazi
 gitu
