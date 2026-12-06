@@ -6,13 +6,16 @@ For substantial behavior, contract or architecture changes, use the discoverable
 skills actually loaded. Never infer that an installed plugin was loaded.
 Small, obvious fixes use investigation, a focused change and relevant validation.
 
-Use the user's active strong model for planning, integration and final review.
-In Plan Mode use its highest supported reasoning effort; never force a stale
-model identifier. Use engineering_worker (gpt-6-luna) only for precisely bounded,
-mechanical work; engineering_integrator inherits the main model for judgment.
-Use engineering_reviewer independently for spec and quality review. If a role
-or model is unavailable, report that and use the active model without pretending
-that a different model ran.
+Use the active strong model for planning and integration. Select its highest
+supported planning effort. Route each substantial task to an explicitly named
+agent with a verified model. Start independent tasks before awaiting results.
+Level 0 uses the main agent and a focused check. Level 1 uses one writer and
+relevant tests. Level 2 uses Superpowers planning, a named implementer,
+independent review and QA. Level 3 adds architecture, security and integration
+checks with human approval for consequential external effects.
+Use code_reviewer for Sol implementations and engineering_reviewer for Astra
+implementations. If a role is unavailable report the limitation and select an
+explicitly available alternative. Record the runtime model when exposed.
 
 After plan approval, execute through verification without routine confirmation.
 Do not edit project files in Plan Mode. Materialize approved plans in the
@@ -30,7 +33,7 @@ outcome, not an arbitrary file count. Do not delete implementation merely
 because it was written before a test.
 
 Allow delegation for substantial approved plans and independent investigations.
-At most three child agents; one source-code writer in this checkout at a time.
+At most four child agents; one source-code writer in this checkout at a time.
 Give each a bounded outcome, owned paths, interfaces, relevant context and checks;
 forbid reverting others' changes and further delegation. Keep coordination and
 final integration in the main session. Reviewer instructions are read-only
@@ -54,3 +57,5 @@ sessions are needed to adopt filesystem permission changes.
 Flutter tests need a localhost server socket. When the active sandbox blocks
 that socket, retry the direct test command with tool escalation under the
 existing global allow rule; do not add shell wrappers or per-test grants.
+
+When asked for a commit message, follow the current repository’s commit conventions. Check its instructions and use its recent commit history for details such as language, prefixes, and wording.

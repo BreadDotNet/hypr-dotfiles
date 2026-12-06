@@ -1,5 +1,6 @@
 name = "engineering_reviewer"
-description = "Independent read-only requirements and code quality review using the primary model."
+description = "Independent review of implementations produced by Astra."
+model = "gpt-6.2-sol"
 model_reasoning_effort = "high"
 developer_instructions = """
 Do not edit files or delegate. Read project rules, approved requirements and the actual diff.

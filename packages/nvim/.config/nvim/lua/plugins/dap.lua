@@ -9,16 +9,6 @@ return {
     config = function()
       local dap = require 'dap'
 
-      -- Flutter adapter (uses flutter debug_adapter with full Flutter SDK)
-      dap.adapters.flutter = {
-        type = 'executable',
-        command = 'flutter',
-        args = { 'debug_adapter' },
-      }
-
-      -- Alias: configs with type = 'dart' also use the flutter adapter
-      dap.adapters.dart = dap.adapters.flutter
-
       -- Go adapter (Delve)
       dap.adapters.delve = {
         type = 'server',
@@ -56,16 +46,6 @@ return {
           name = 'Go: Attach to process',
           mode = 'local',
           processId = require('dap.utils').pick_process,
-        },
-      }
-
-      dap.configurations.dart = {
-        {
-          type = 'flutter',
-          request = 'launch',
-          name = 'Flutter: Launch',
-          program = '${workspaceFolder}/lib/main.dart',
-          cwd = '${workspaceFolder}',
         },
       }
 

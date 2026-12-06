@@ -135,11 +135,11 @@ Git-репозиторий**, не submodule и не gitlink: основной G
 
 | Старый путь | Remote, записанный в gitdir | Branch | HEAD |
 | --- | --- | --- | --- |
-| `.tmux/plugins/tmux` | `https://git::@github.com/catppuccin/tmux` | `main` | `d6458527ef121cc280c5dd119ba638749de1f713` |
+| `.tmux/plugins/tmux` | `https://github.com/catppuccin/tmux` | `main` | `d6458527ef121cc280c5dd119ba638749de1f713` |
 | `.tmux/plugins/tpm` | `https://github.com/tmux-plugins/tpm` | `master` | `99469c4a9b1ccf77fade25842dc7bafbc8ce9946` |
-| `.tmux/plugins/vim-tmux-navigator` | `https://git::@github.com/christoomey/vim-tmux-navigator` | `master` | `a9b52e7d36114d40350099f254b5f299a35df978` |
+| `.tmux/plugins/vim-tmux-navigator` | `https://github.com/christoomey/vim-tmux-navigator` | `master` | `a9b52e7d36114d40350099f254b5f299a35df978` |
 
-Неканоничные строки remote записаны дословно. Для каждого checkout создан
+Адреса remote приведены без данных пользователя. Для каждого checkout создан
 bundle и сохранён gitdir/worktree под `.migration-backups/tmux-plugins/`; все
 bundles проверены `git bundle verify` и восстановительным клонированием. Сторонние
 исходники не переносятся в основной репозиторий. Catppuccin checkout не был
@@ -348,3 +348,28 @@ dependencies.
 - `sh scripts/tests/smoke.sh`, `sh scripts/tests/theme-reload.sh` и `sh scripts/tests/codex-workflow.sh` проходят. Smoke включает doctor/dry-run, offline Neovim, детерминизм темы, rollback и симуляцию Darwin/unknown Linux.
 - `sh -n`, `zsh -n`, `git diff --check` проходят. Проверка Git подтверждает отсутствие личных проектных упоминаний в текущих публичных файлах и игнорирование рабочих tmux-файлов.
 - `shellcheck` и `shfmt` отсутствуют; не устанавливались. Реальная macOS не проверялась. Плагины не скачивались, live reload, коммиты и переписывание истории не выполнялись.
+
+## Flutter Inspector в Neovim, 2026-11-23
+
+На Android x86_64 проверены запуск временного приложения через FlutterRun с
+явным устройством, переход по тапу к строке создания Column в другом файле,
+hot reload, остановка на брейкпоинте после hot restart и продолжение.
+Для DevTools проверен URL активной сессии с подменой открытия браузера.
+Интерактивные меню устройств и эмуляторов и macOS в этот прогон не входили.
+В headless Neovim отдельно проверены Dart-клавиши и выбор SDK с FVM и без него.
+
+## 2026-12-05 — среда разработки Codex
+
+Codex CLI 0.174.0. Проверены strict startup, установка и повторная установка
+пакета codex в изолированном HOME, обработка конфликтов, restow и uninstall.
+Прошли doctor, install/theme dry-run, синтаксис sh, smoke.sh, theme-reload.sh и
+tmux-examples.sh (последнему понадобился разрешённый локальный сокет).
+Проверки выполнялись на Linux. shellcheck и shfmt отсутствовали.
+Два независимых запуска project-bootstrap в тестовом Python-проекте сохранили
+пользовательский текст; контрольные суммы файлов после второго запуска совпали.
+
+В свежей сессии после явной регистрации config_file выполнены codebase_explorer
+(gpt-6-luna/high) и qa_engineer
+(gpt-6.2-sol/high). Обе роли подтверждены
+по source.subagent.thread_spawn.agent_role; их интервалы исполнения пересекались.
+Первый запуск до регистрации перешёл на встроенные роли и приёмку не прошёл.

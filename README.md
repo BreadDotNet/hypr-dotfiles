@@ -380,7 +380,9 @@ uninstall), отсутствие nested Git/gitlinks/broken links, конфли�
 
 Начинайте существенную задачу из корня проекта командой `codex`, затем `/plan`.
 После обсуждения выйдите из Plan Mode и напишите «Реализуй согласованный план».
-Для явного выбора навыка: `$engineering-workflow` или `/skills`.
+Для инициализации проекта используйте `$project-bootstrap`, для аудита — `$project-workflow-audit`,
+для диагностики — `$ai-environment-doctor`. В проектах с FVM запускайте Codex из корня
+командой `fvm exec codex --no-daemon`, чтобы Dart MCP получил проектный SDK.
 Полная [инструкция запуска, новых проектов, Superpowers и Figma](packages/codex/.config/dotfiles/codex/WORKFLOW.md).
 Маленькие очевидные исправления не требуют полного цикла; автоматических
 коммитов, worktree, push и PR нет. Проверка пакета: `sh scripts/tests/codex-workflow.sh`.
